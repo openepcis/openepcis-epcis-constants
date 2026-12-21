@@ -60,6 +60,7 @@ public class EPCIS {
   // Basic event info
   public static final String EPCIS_HEADER = "EPCISHeader";
   public static final String AT_ID = "@id";
+  public static final String AT_TYPE = "@type";
   public static final String TYPE = "type";
   public static final String EVENT_TYPE = "eventType";
   public static final String OBJECT_EVENT = "ObjectEvent";
@@ -266,6 +267,11 @@ public class EPCIS {
   public static final String SRC_DEST_WEBURI_VOC_PREFIX = GS1_VOC_DOMAIN + SRC_DEST_WEBURI_PREFIX;
   public static final String ERR_REASON_WEBURI_VOC_PREFIX =
       GS1_VOC_DOMAIN + ERROR_REASON_WEBURI_PREFIX;
+
+  // EPCIS/CBV 2.1 newly introduced vocabularies
+  public static final String MASTER_DATA_AVAILABLE_FOR = "masterDataAvailableFor";
+  public static final String MASTER_DATA_AVAILABLE_FOR_WITH_PREFIX = GS1_PREFIX + MASTER_DATA_AVAILABLE_FOR;
+  public static final List<String> MASTER_DATA_AVAILABLE_FOR_NAMES = List.of(MASTER_DATA_AVAILABLE_FOR, MASTER_DATA_AVAILABLE_FOR_WITH_PREFIX);
 
   // Start of elements and their order in 1.2 XML document
   public static final List<String> ALL_EPCIS_ELEMENTS_1_2 =
