@@ -27,6 +27,9 @@ public enum CBVVersion {
 
     private final String version;
 
+    // default for event hashes; stays 2.0.0 on purpose, a change gives new hashes and new event IDs
+    public static final CBVVersion DEFAULT = VERSION_2_0_0;
+
     /**
      * Method to return fully-qualified CBV Version used in http headers: GS1-CBV-Version,
      * GS1-CBV-Min, GS1-CBV-Max
