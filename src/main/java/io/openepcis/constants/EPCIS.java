@@ -59,6 +59,7 @@ public class EPCIS {
 
   // Basic event info
   public static final String EPCIS_HEADER = "EPCISHeader";
+  public static final String EPCIS_HEADER_CAMEL_CASE = "epcisHeader";
   public static final String AT_ID = "@id";
   public static final String AT_TYPE = "@type";
   public static final String TYPE = "type";
