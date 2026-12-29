@@ -74,6 +74,48 @@ public enum EPCISVersion {
   }
 
   /**
+   * Version as written in the schemaVersion of a document, always MAJOR.MINOR.
+   *
+   * @return document version ex: 1.2, 2.0 (for 2.0.0 and 2.0.1), 2.1
+   */
+  public String getDocumentVersion() {
+    return this.version.substring(0, this.version.lastIndexOf('.'));
+  }
+
+  /**
+   * GS1 EPCIS context url for documents of this version: the url without version when this version
+   * is the live one ({@link #DEFAULT}), otherwise the url of its newest patch (2.0.0 -> 2.0.1).
+   *
+   * @return GS1 EPCIS context url for this version
+   * @throws UnsupportedOperationException for EPCIS 1.x, which has no JSON-LD context
+   */
+  public String getJSONContext() {
+    return getJSONContext(DEFAULT);
+  }
+
+  // live version as parameter, so the tests can check the situation after EPCIS 2.1 is released
+  String getJSONContext(final EPCISVersion live) {
+    if (compareTo(VERSION_2_0_0) < 0) {
+      throw new UnsupportedOperationException("EPCIS " + version + " has no JSON-LD context");
+    }
+    if (getDocumentVersion().equals(live.getDocumentVersion())) {
+      return getDefaultJSONContext();
+    }
+    return "https://ref.gs1.org/standards/epcis/" + newestPatch().version + "/epcis-context.jsonld";
+  }
+
+  // documents only say "2.0", so every 2.0.x version uses the newest 2.0 patch
+  private EPCISVersion newestPatch() {
+    EPCISVersion newest = this;
+    for (final EPCISVersion v : values()) {
+      if (v.getDocumentVersion().equals(getDocumentVersion())) {
+        newest = v;
+      }
+    }
+    return newest;
+  }
+
+  /**
    * Method to get the default GS1 EPCIS context url
    *
    * @return returns the default GS1 EPCIS standard specification url
