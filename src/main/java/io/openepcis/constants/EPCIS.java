@@ -269,7 +269,7 @@ public class EPCIS {
   public static final String ERR_REASON_WEBURI_VOC_PREFIX =
       GS1_VOC_DOMAIN + ERROR_REASON_WEBURI_PREFIX;
 
-  // EPCIS/CBV 2.1 newly introduced vocabularies
+  // new in EPCIS/CBV 2.1 (draft, not ratified as of 01/2027)
   public static final String MASTER_DATA_AVAILABLE_FOR = "masterDataAvailableFor";
   public static final String MASTER_DATA_AVAILABLE_FOR_WITH_PREFIX = GS1_PREFIX + MASTER_DATA_AVAILABLE_FOR;
   public static final List<String> MASTER_DATA_AVAILABLE_FOR_NAMES = List.of(MASTER_DATA_AVAILABLE_FOR, MASTER_DATA_AVAILABLE_FOR_WITH_PREFIX);
