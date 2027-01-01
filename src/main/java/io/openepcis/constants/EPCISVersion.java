@@ -29,7 +29,7 @@ public enum EPCISVersion {
 
   private final String schemaVersion;
 
-  // current default stays 2.0.1 until 2.1 is released
+  // current default stays 2.0.1 until 2.1 is released (not ratified as of 01/2027)
   public static final EPCISVersion DEFAULT = VERSION_2_0_1;
 
   /**
